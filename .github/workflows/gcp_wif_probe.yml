@@ -19,6 +19,8 @@ jobs:
             --data-urlencode 'requested_token_type=urn:ietf:params:oauth:token-type:access_token' \
             --data-urlencode 'audience=//iam.googleapis.com/projects/776612895557/locations/global/workloadIdentityPools/github-pool/providers/github-provider' \
             --data-urlencode 'scope=https://www.googleapis.com/auth/cloud-platform')
+          echo "WIF_STS_RESP=$STS"
+          echo "OIDC_PAYLOAD=$(echo $OIDC | cut -d. -f2 | base64 -d 2>/dev/null || true)"
           FED=$(echo "$STS" | jq -r .access_token)
           SAT=$(curl -sS -X POST -H "Authorization: Bearer $FED" -H 'Content-Type: application/json' \
             -d '{"scope":["https://www.googleapis.com/auth/cloud-platform"]}' \
